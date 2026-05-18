@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Comprehension & Grammar Quiz</title>
+    <style>
+        :root {
+            --primary-color: #2b6cb0;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+            --correct-color: #48bb78;
+            --incorrect-color: #f56565;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+        .quiz-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+        .question-num {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        .question-text {
+            font-size: 1.05em;
+            margin-bottom: 16px;
+            white-space: pre-line;
+        }
+        .textbox {
+            background-color: #edf2f7;
+            border-left: 4px solid var(--primary-color);
+            padding: 12px 16px;
+            font-family: monospace;
+            font-size: 0.95em;
+            margin-bottom: 16px;
+            border-radius: 0 4px 4px 0;
+            white-space: pre-wrap;
+        }
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .option-item {
+            margin-bottom: 10px;
+        }
+        .option-label {
+            display: block;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .option-label:hover {
+            background-color: #ebf8ff;
+            border-color: #bee3f8;
+        }
+        .option-item input[type="radio"] {
+            margin-right: 10px;
+        }
+        .feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+            font-size: 0.95em;
+        }
+        .feedback.correct {
+            background-color: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+        .feedback.incorrect {
+            background-color: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #feb2b2;
+        }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+        .btn-submit:hover {
+            background-color: #2b6cb0;
+        }
+        #result-score {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Reading & Grammar Quiz</h1>
+    <form id="quiz-form">
+        
+        <div class="quiz-card" data-q="1">
+            <div class="question-num">Question 1</div>
+            <div class="question-text">Choose the best conjunction to fill in the blank:<br><br><b>"Taking a trip is fun, ______ packing usually is not."</b></div>
+            <ul class="options-list">
+                <li class="option-item"><label class="option-label"><input type="radio" name="q1" value="A"> (A) so</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q1" value="B" data-correct="true"> (B) but</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q1" value="C"> (C) or</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q1" value="D"> (D) because</label></li>
+            </ul>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-q="2">
+            <div class="question-num">Question 2</div>
+            <div class="question-text">Choose the best conjunctions to fill in the blanks:<br><br><b>"If you want to read, bring a tablet, ______ buy magazines ______ books at the airport."</b></div>
+            <ul class="options-list">
+                <li class="option-item"><label class="option-label"><input type="radio" name="q2" value="A"> (A) so / but</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q2" value="B"> (B) but / so</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q2" value="C"> (C) and / because</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q2" value="D" data-correct="true"> (D) or / or</label></li>
+            </ul>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-q="3">
+            <div class="question-num">Question 3</div>
+            <div class="question-text">Read the sentence and choose the correct pronoun to complete the blank:<br><br><b>"But first, you need to pack ______ suitcase."</b></div>
+            <ul class="options-list">
+                <li class="option-item"><label class="option-label"><input type="radio" name="q3" value="A"> (A) yours</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q3" value="B"> (B) you're</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q3" value="C" data-correct="true"> (C) your</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q3" value="D"> (D) their</label></li>
+            </ul>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-q="4">
+            <div class="question-num">Question 4</div>
+            <div class="question-text">The text uses the expression 'one easy-to-carry bag'. Which of the following words has the closest meaning to <b>'easy-to-carry'</b>?</div>
+            <ul class="options-list">
+                <li class="option-item"><label class="option-label"><input type="radio" name="q4" value="A" data-correct="true"> (A) portable</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q4" value="B"> (B) heavy</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q4" value="C"> (C) expensive</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q4" value="D"> (D) fragile</label></li>
+            </ul>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-q="5">
+            <div class="question-num">Question 5</div>
+            <div class="question-text">Read the sentences below and choose the option that puts them in the correct, logical order.<br><br>[A] By doing this, you can pack less.<br>[B] Bring mostly white, black, gray, tan, and blue clothes and shoes.<br>[C] These colors are easy to mix and match.</div>
+            <ul class="options-list">
+                <li class="option-item"><label class="option-label"><input type="radio" name="q5" value="A"> (A) [A] -> [B] -> [C]</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q5" value="B"> (B) [C] -> [B] -> [A]</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q5" value="C" data-correct="true"> (C) [B] -> [C] -> [A]</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q5" value="D"> (D) [B] -> [A] -> [C]</label></li>
+            </ul>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-q="6">
+            <div class="question-num">Question 6</div>
+            <div class="question-text">Read the text box below and choose the word that best fits the blank:</div>
+            <div class="textbox">You're taking a trip to a faraway place, like South Africa or Iceland. You're so _______.</div>
+            <ul class="options-list">
+                <li class="option-item"><label class="option-label"><input type="radio" name="q6" value="A"> (A) excite</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q6" value="B"> (B) to excite</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q6" value="C"> (C) exciting</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q6" value="D" data-correct="true"> (D) excited</label></li>
+            </ul>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-q="7">
+            <div class="question-num">Question 7</div>
+            <div class="question-text">Read the sentence below:<br><br>"These things <u>take up</u> a lot of room in your suitcase..."<br><br>Which word can best replace the underlined words <b>'take up'</b> without changing the meaning?</div>
+            <ul class="options-list">
+                <li class="option-item"><label class="option-label"><input type="radio" name="q7" value="A"> (A) clean</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q7" value="B"> (B) empty</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q7" value="C"> (C) create</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q7" value="D" data-correct="true"> (D) occupy</label></li>
+            </ul>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-q="8">
+            <div class="question-num">Question 8</div>
+            <div class="question-text">Read the text box below and choose the word or phrase that best fits the blank:</div>
+            <div class="textbox">This way, you use less space in your suitcase; it's also easy _______.</div>
+            <ul class="options-list">
+                <li class="option-item"><label class="option-label"><input type="radio" name="q8" value="A"> (A) unpack</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q8" value="B" data-correct="true"> (B) to unpack</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q8" value="C"> (C) unpacking</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q8" value="D"> (D) unpacked</label></li>
+            </ul>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-q="9">
+            <div class="question-num">Question 9</div>
+            <div class="question-text">Read the sentence below:<br><br>"Leave books at home. <u>They</u>'re heavy."<br><br>What does the underlined pronoun <b>'They'</b> refer to?</div>
+            <ul class="options-list">
+                <li class="option-item"><label class="option-label"><input type="radio" name="q9" value="A"> (A) magazines</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q9" value="B"> (B) travelers</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q9" value="C"> (C) suitcases</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q9" value="D" data-correct="true"> (D) books</label></li>
+            </ul>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-q="10">
+            <div class="question-num">Question 10</div>
+            <div class="question-text">Here are 5 headings from a travel guide:<br><b>1. Make a list / 2. Don't bring books / 3. Choose simple colors / 4. Wear your warm clothes on the plane / 5. Use small bags</b><br><br>What is the overall main purpose of these tips?</div>
+            <ul class="options-list">
+                <li class="option-item"><label class="option-label"><input type="radio" name="q10" value="A"> (A) To explain the weather differences between South Africa and Iceland.</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q10" value="B" data-correct="true"> (B) To give useful advice on how to pack a suitcase efficiently with less stuff.</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q10" value="C"> (C) To advertise a new brand of lightweight electronic tablets.</label></li>
+                <li class="option-item"><label class="option-label"><input type="radio" name="q10" value="D"> (D) To warn people about the dangers of losing passports during trips.</label></li>
+            </ul>
+            <div class="feedback"></div>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Quiz</button>
+    </form>
+
+    <div id="result-score"></div>
+</div>
+
+<script>
+    const rationales = {
+        1: { correct: "Correct! 'but' shows contrast.", incorrect: "Incorrect. 'but' is needed to show contrast between fun and not fun." },
+        2: { correct: "Correct! 'or / or' lists alternatives.", incorrect: "Incorrect. The sentence lists alternative choices, so 'or / or' is correct." },
+        3: { correct: "Correct! 'your' is a possessive adjective.", incorrect: "Incorrect. 'your' must modify the noun 'suitcase'." },
+        4: { correct: "Correct! 'portable' means easy-to-carry.", incorrect: "Incorrect. 'portable' matches the definition of easy-to-carry." },
+        5: { correct: "Correct! [B]->[C]->[A] is the logical order.", incorrect: "Incorrect. [B] introduces colors, [C] details them, [A] gives the result." },
+        6: { correct: "Correct! '-ed' describes human feelings.", incorrect: "Incorrect. Use 'excited' to describe how a person feels inside." },
+        7: { correct: "Correct! 'occupy' means to take up space.", incorrect: "Incorrect. 'occupy' is a synonym for taking up room or space." },
+        8: { correct: "Correct! 'it's easy + to-infinitive' is correct.", incorrect: "Incorrect. The pattern requires 'to unpack' after 'easy'." },
+        9: { correct: "Correct! 'They' refers back to 'books'.", incorrect: "Incorrect. 'They' stands for the plural noun 'books'." },
+        10: { correct: "Correct! All tips focus on packing light.", incorrect: "Incorrect. The main idea of all 5 headings is packing efficiently." }
+    };
+
+    document.getElementById('quiz-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let score = 0;
+        const total = 10;
+
+        for (let i = 1; i <= total; i++) {
+            const card = document.querySelector(`.quiz-card[data-q="${i}"]`);
+            const selected = card.querySelector(`input[name="q${i}"]:checked`);
+            const feedbackDiv = card.querySelector('.feedback');
+            
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.className = 'feedback'; 
+
+            if (selected) {
+                if (selected.dataset.correct === "true") {
+                    score++;
+                    feedbackDiv.classList.add('correct');
+                    feedbackDiv.textContent = "✓ " + rationales[i].correct;
+                } else {
+                    feedbackDiv.classList.add('incorrect');
+                    feedbackDiv.textContent = "✗ " + rationales[i].incorrect;
+                }
+            } else {
+                feedbackDiv.classList.add('incorrect');
+                feedbackDiv.textContent = "✗ Not answered. " + rationales[i].incorrect;
+            }
+        }
+
+        const scoreDiv = document.getElementById('result-score');
+        scoreDiv.style.display = 'block';
+        scoreDiv.textContent = `Your Total Score: ${score} / ${total}`;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>
